@@ -48,11 +48,11 @@ class RecordCompletions
 
             // Only the request that records it announces it, should two land at once.
             if ($standing['complete'] && Completion::query()->insertOrIgnore([
-                    'assessment_id' => $assessment->id,
-                    'user_id' => $user->id,
-                    'percent' => $standing['percent'],
-                    'completed_at' => Carbon::now(),
-                ])) {
+                'assessment_id' => $assessment->id,
+                'user_id' => $user->id,
+                'percent' => $standing['percent'],
+                'completed_at' => Carbon::now(),
+            ])) {
                 $this->events->dispatch(new AssessmentCompleted($assessment, $user, (float) $standing['percent']));
             }
         }

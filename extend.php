@@ -11,10 +11,10 @@
 
 use ErnestDefoe\Brainstorm\Access;
 use ErnestDefoe\Brainstorm\Api;
-use ErnestDefoe\Brainstorm\Console;
 use ErnestDefoe\Brainstorm\Assessment\Assessment;
 use ErnestDefoe\Brainstorm\Assessment\RecordCompletions;
 use ErnestDefoe\Brainstorm\Attempt;
+use ErnestDefoe\Brainstorm\Console;
 use ErnestDefoe\Brainstorm\Content\QuizDocument;
 use ErnestDefoe\Brainstorm\Event\AttemptFinished;
 use ErnestDefoe\Brainstorm\Integration\Badges\BadgesProvider;
