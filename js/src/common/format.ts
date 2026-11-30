@@ -1,5 +1,6 @@
 import app from 'flarum/common/app';
 import extractText from 'flarum/common/utils/extractText';
+import { digits } from './astrolabe';
 
 /** 75.5 → "75.5%" in the reader's own locale ("75,5 %" in French). */
 export function percent(value: number): string {
@@ -13,7 +14,7 @@ export function clock(seconds: number): string {
   const m = Math.floor((s % 3600) / 60);
   const pad = (n: number) => String(n).padStart(2, '0');
 
-  return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
+  return digits(h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`);
 }
 
 /** A length of time in words: "10 minutes", "1 hour 30 minutes", "45 seconds". */
