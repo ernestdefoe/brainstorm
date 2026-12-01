@@ -48,8 +48,7 @@
         "flarum/tags": "Tag mentions in quiz descriptions and questions.",
         "ernestdefoe/onramp": "A \"pass quizzes\" step for Onramp journeys.",
         "ernestdefoe/page-builder": "The quizzes widget as a Page Builder block.",
-        "ernestdefoe/bespoke": "The quizzes widget in Bespoke's widget zones.",
-        "ernestdefoe/syllabus": "Course-only quizzes: a quiz only members enrolled in a Syllabus course can see and take, and quizzes as Syllabus lessons."
+        "ernestdefoe/bespoke": "The quizzes widget in Bespoke's widget zones."
     },
     "autoload": {
         "psr-4": {
@@ -79,8 +78,7 @@
                 "fof/forum-widgets-core",
                 "ernestdefoe/onramp",
                 "ernestdefoe/page-builder",
-                "ernestdefoe/bespoke",
-                "ernestdefoe/syllabus"
+                "ernestdefoe/bespoke"
             ]
         }
     },
