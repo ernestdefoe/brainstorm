@@ -136,6 +136,6 @@ return [
             (new \ErnestDefoe\Onramp\Extend\StepTypes())->add(PassQuizzesStep::class),
         ])
         ->whenExtensionEnabled('ernestdefoe-page-builder', fn () => [
-            new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(QuizzesBlock::class),
+            new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(QuizzesBlock::class),
         ]),
 ];

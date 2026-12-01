@@ -2,7 +2,7 @@
 
 namespace ErnestDefoe\Brainstorm\Widget;
 
-use Ernestdefoe\PageBuilder\Block\BlockInterface;
+use ErnestDefoe\PageBuilder\Block\BlockInterface;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 

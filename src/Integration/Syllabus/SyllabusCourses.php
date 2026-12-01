@@ -3,8 +3,8 @@
 namespace ErnestDefoe\Brainstorm\Integration\Syllabus;
 
 use ErnestDefoe\Brainstorm\Integration\Courses\CourseGate;
-use Ernestdefoe\Syllabus\Courses;
-use Ernestdefoe\Syllabus\Enrolments;
+use ErnestDefoe\Syllabus\Courses;
+use ErnestDefoe\Syllabus\Enrolments;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Builder;
 

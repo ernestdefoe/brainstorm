@@ -49,7 +49,7 @@ namespace ErnestDefoe\Onramp\Extend {
     }
 }
 
-namespace Ernestdefoe\PageBuilder\Block {
+namespace ErnestDefoe\PageBuilder\Block {
     use Flarum\User\User;
 
     interface BlockInterface
@@ -76,7 +76,7 @@ namespace Ernestdefoe\PageBuilder\Block {
     }
 }
 
-namespace Ernestdefoe\PageBuilder\Extend {
+namespace ErnestDefoe\PageBuilder\Extend {
     use Flarum\Extend\ExtenderInterface;
     use Flarum\Extension\Extension;
     use Illuminate\Contracts\Container\Container;

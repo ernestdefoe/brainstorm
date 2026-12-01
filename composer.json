@@ -35,8 +35,9 @@
         "flarum/core": "^2.0"
     },
     "conflict": {
+        "ernestdefoe/page-builder": "<3.18.2",
         "ernestdefoe/buzz": "<1.1.6",
-        "ernestdefoe/syllabus": "<1.5.0"
+        "ernestdefoe/syllabus": "<1.6.2"
     },
     "suggest": {
         "fof/badges": "Award a badge for passing a quiz, and badge triggers for quizzes passed and perfect scores.",
