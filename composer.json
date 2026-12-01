@@ -78,7 +78,8 @@
                 "fof/forum-widgets-core",
                 "ernestdefoe/onramp",
                 "ernestdefoe/page-builder",
-                "ernestdefoe/bespoke"
+                "ernestdefoe/bespoke",
+                "ernestdefoe/syllabus"
             ]
         }
     },
