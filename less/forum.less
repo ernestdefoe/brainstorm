@@ -1,6 +1,16 @@
 // Brainstorm. Built on the forum's own colour variables, so it follows the
 // theme, its primary colour and dark mode without settings of its own.
 
+// The UI kit (see the template README, "UI kit"): the composer "Add quiz" chip.
+#edkit-Brainstorm {
+  @import "kit/base";
+  @import "kit/chip";
+}
+
+& {
+  #edkit-Brainstorm > .chip(Brainstorm);
+}
+
 @g-gap: 12px;
 @g-radius: 10px;
 
@@ -941,30 +951,6 @@
   .BrainstormOptions-hint,
   .BrainstormQuestion-points {
     margin-top: 0;
-  }
-}
-
-// The composer header pill, matching FoF Polls' "Add Poll" so the two sit side by side.
-.ComposerBody-quiz {
-  margin-right: 15px;
-
-  .QuizLabel {
-    font-size: 85%;
-    font-weight: 600;
-    display: inline-block;
-    padding: 0.1em 0.5em;
-    border-radius: var(--border-radius);
-    border: 1px dotted var(--muted-color);
-    color: var(--muted-color);
-    text-transform: none;
-    vertical-align: bottom;
-  }
-
-  &:hover .QuizLabel,
-  &:focus-visible .QuizLabel {
-    border-style: solid;
-    border-color: var(--primary-color);
-    color: var(--control-color);
   }
 }
 

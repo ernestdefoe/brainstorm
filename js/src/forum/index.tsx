@@ -4,9 +4,9 @@ import IndexSidebar from 'flarum/forum/components/IndexSidebar';
 import LinkButton from 'flarum/common/components/LinkButton';
 import CommentPost from 'flarum/forum/components/CommentPost';
 import Switch from 'flarum/common/components/Switch';
-import Button from 'flarum/common/components/Button';
 import scan from './embed/scan';
 import registerWidgets from './widgets';
+import addComposerChip from './kit/composerChip';
 
 export { default as extend } from './extend';
 
@@ -38,24 +38,14 @@ app.initializers.add('ernestdefoe-brainstorm', () => {
     if (app.forum.attribute('canViewQuizzes')) scan(this.element);
   });
 
-  // "Add quiz" in the discussion and reply composers. Composers are lazy in
-  // Flarum 2, so they are extended by module name.
-  ['flarum/forum/components/DiscussionComposer', 'flarum/forum/components/ReplyComposer'].forEach((path) =>
-    extend(path, 'headerItems', function (this: any, items: any) {
-      if (!app.forum.attribute('canViewQuizzes') || !app.session.user) return;
-
-      items.add(
-        'quiz',
-        <Button
-          className="Button Button--ua-reset ComposerBody-quiz"
-          onclick={() => app.modal.show(() => import('./components/QuizPickerModal'), { composer: this.composer })}
-        >
-          <span className="QuizLabel">{app.translator.trans('ernestdefoe-brainstorm.forum.composer.add')}</span>
-        </Button>,
-        1
-      );
-    })
-  );
+  // "Add quiz" in the discussion and reply composers: the UI kit's chip orders it after a reply's
+  // discussion title (phones lift the first header item into the top bar) and spaces it like FoF Polls.
+  addComposerChip({
+    key: 'quiz',
+    label: () => app.translator.trans('ernestdefoe-brainstorm.forum.composer.add'),
+    visible: () => !!app.forum.attribute('canViewQuizzes') && !!app.session.user,
+    onclick: (body) => app.modal.show(() => import('./components/QuizPickerModal'), { composer: body.composer }),
+  });
 
   extend('flarum/forum/components/SettingsPage', 'privacyItems', function (this: any, items: any) {
     if (!app.forum.attribute('canViewQuizzes')) return;
