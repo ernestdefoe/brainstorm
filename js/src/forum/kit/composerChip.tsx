@@ -10,6 +10,10 @@ export interface ComposerChipOptions {
   key: string;
   /** The chip's text; it gets the composer body, so it can say "Edit poll" once one is added. */
   label: (body: any) => Mithril.Children;
+  /**
+   * Recommended: a Font Awesome icon before the label ('fas fa-chart-bar'), as the chips beside it (Stances,
+   * Predictions, Giveaways) show one. Without it the chip reads smaller than its neighbours.
+   */
   icon?: string;
   /** A filled chip (something is attached) rather than the dotted "add" look. */
   active?: (body: any) => boolean;
@@ -52,7 +56,7 @@ export default function addComposerChip(options: ComposerChipOptions): void {
           onclick={() => options.onclick(this)}
         >
           <span className={cx(k('ComposerChip', 'label'), on ? 'is-active' : 'is-empty')}>
-            {options.icon ? <Icon name={options.icon} /> : null}
+            {options.icon ? <Icon name={options.icon} className={k('ComposerChip', 'icon')} /> : null}
             {options.label(this)}
           </span>
         </Button>,

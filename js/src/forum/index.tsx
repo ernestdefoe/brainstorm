@@ -42,6 +42,7 @@ app.initializers.add('ernestdefoe-brainstorm', () => {
   // discussion title (phones lift the first header item into the top bar) and spaces it like FoF Polls.
   addComposerChip({
     key: 'quiz',
+    icon: 'fas fa-graduation-cap',
     label: () => app.translator.trans('ernestdefoe-brainstorm.forum.composer.add'),
     visible: () => !!app.forum.attribute('canViewQuizzes') && !!app.session.user,
     onclick: (body) => app.modal.show(() => import('./components/QuizPickerModal'), { composer: body.composer }),
