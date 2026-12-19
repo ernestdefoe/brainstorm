@@ -169,6 +169,39 @@ check() {
     done
   fi
 
+  # 5b. addComposerChip only works (the chip AND the FoF Polls reply-order guard) when it runs in the forum's MAIN
+  # bundle: called only from a lazy chunk, it does nothing until that chunk happens to load (UI Kit Gallery 0.2.1).
+  # A warning, not a failure: an extension may mean it (the gallery adds its demo chip only on /ui-kit).
+  if ! is_template && [ -f js/src/forum/kit/composerChip.tsx ]; then
+    local entry reach queue next dep base root
+    root=$(pwd -P)
+    # Plain tests, not `ls a b | head`: under set -e + pipefail a missing name ends the whole script, silently.
+    entry=""
+    for f in js/src/forum/index.ts js/src/forum/index.tsx; do [ -z "$entry" ] && [ -f "$f" ] && entry=$f; done
+    [ -n "$entry" ] || entry=js/src/forum/index.ts
+    reach=" "
+    queue="$entry"
+    while [ -n "$queue" ]; do
+      next=""
+      for f in $queue; do
+        case "$reach" in *" $f "*) continue ;; esac
+        reach="$reach$f "
+        base=$(dirname "$f")
+        # Static imports only (from '…'); import('…') makes a lazy chunk and is not followed.
+        while IFS= read -r dep; do
+          for ext in .ts .tsx /index.ts /index.tsx; do
+            [ -f "$base/$dep$ext" ] && next="$next $(cd "$(dirname "$base/$dep$ext")" && pwd -P | sed "s#^$root/##")/$(basename "$base/$dep$ext")" && break
+          done
+        done < <(grep -hoE "from '\.{1,2}/[^']+'" "$f" | sed -E "s/^from '(.*)'$/\1/")
+      done
+      queue=$next
+    done
+    case "$reach" in
+      *" js/src/forum/kit/composerChip.tsx "*) ;;
+      *) echo "kit: warning: addComposerChip is not reached from the forum's main bundle ($entry), only from a lazy chunk: the chip and the FoF Polls reply-order guard stay off until that chunk loads" ;;
+    esac
+  fi
+
   # 6. The prefix, and the LESS namespace that passes it.
   prefix=$(sed -n "s/^export default '\(.*\)';/\1/p" "$OWNED")
   if [ -z "$prefix" ]; then echo "kit: $OWNED has no export default '<Prefix>';"; bad=1; fi
