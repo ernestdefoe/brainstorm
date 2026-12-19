@@ -36,7 +36,7 @@
     border-color: var(--primary-color);
     border-radius: var(--border-radius);
     background: var(--body-bg);
-    color: var(--control-color);
+    color: color-mix(in srgb, var(--control-color) 80%, var(--text-color));
     font-size: 85%;
     font-weight: 600;
     text-transform: none;
@@ -50,7 +50,7 @@
       background: transparent;
       border-style: dotted;
       border-color: var(--muted-color);
-      color: var(--muted-color);
+      color: color-mix(in srgb, var(--muted-color) 80%, var(--text-color));
     }
   }
 
@@ -59,6 +59,6 @@
   html:not(#x-hi) .@{p}-ComposerChip:focus-visible .@{p}-ComposerChip-label.is-empty {
     border-style: solid;
     border-color: var(--primary-color);
-    color: var(--control-color);
+    color: color-mix(in srgb, var(--control-color) 80%, var(--text-color));
   }
 }
