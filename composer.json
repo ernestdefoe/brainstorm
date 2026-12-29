@@ -48,7 +48,8 @@
         "flarum/tags": "Tag mentions in quiz descriptions and questions.",
         "ernestdefoe/onramp": "A \"pass quizzes\" step for Onramp journeys.",
         "ernestdefoe/page-builder": "The quizzes widget as a Page Builder block.",
-        "ernestdefoe/bespoke": "The quizzes widget in Bespoke's widget zones."
+        "ernestdefoe/bespoke": "The quizzes widget in Bespoke's widget zones.",
+        "ianm/gravatar": "Quizzes and leaderboards show the same Gravatar pictures as the rest of the forum."
     },
     "autoload": {
         "psr-4": {
@@ -78,7 +79,8 @@
                 "fof/forum-widgets-core",
                 "ernestdefoe/onramp",
                 "ernestdefoe/page-builder",
-                "ernestdefoe/bespoke"
+                "ernestdefoe/bespoke",
+                "ianm/gravatar"
             ]
         }
     },
@@ -89,7 +91,8 @@
         "flarum/tags": "^2.0",
         "flarum/testing": "^2.0",
         "fof/badges": "^2.0",
-        "fof/gamification": "^2.0"
+        "fof/gamification": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "config": {
         "sort-packages": true

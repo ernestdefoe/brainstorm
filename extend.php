@@ -28,6 +28,7 @@ use ErnestDefoe\Brainstorm\Integration\Tags\TagMentionsProvider;
 use ErnestDefoe\Brainstorm\LeaderboardChoice;
 use ErnestDefoe\Brainstorm\Listener\PayRewards;
 use ErnestDefoe\Brainstorm\OptOut;
+use ErnestDefoe\Brainstorm\Pictures;
 use ErnestDefoe\Brainstorm\Quiz;
 use ErnestDefoe\Brainstorm\Search;
 use ErnestDefoe\Brainstorm\Widget\QuizzesBlock;
@@ -116,6 +117,8 @@ return [
         ->register(CoursesProvider::class),
 
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('fof-badges', fn () => [
             (new Extend\ServiceProvider())->register(BadgesProvider::class),
             (new Extend\Event())->listen(AttemptFinished::class, EvaluateBadges::class),
